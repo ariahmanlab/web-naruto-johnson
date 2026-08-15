@@ -1,0 +1,4 @@
+approveBuildsOnInstall: all
+ignoredBuiltDependencies:
+  - sharp
+  - unrs-resolver

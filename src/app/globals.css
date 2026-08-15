@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Global Brand Colors — LIGHT THEME (background putih) */
+  --color-bg-primary: #FFFFFF;
+  --color-bg-card: #F4F4F5;
+  --color-bg-elevated: #E9E9EC;
+  --color-text-primary: #141414;
+  --color-text-secondary: #52525B;
+  --color-text-muted: #8E8E93;
+  /* Brand accent — Naruto/Konoha orange (sebelumnya merah Demon Slayer) */
+  --color-accent-red: #FF7A00;
+  --color-cta-orange: #EE4D2D;
+  --color-border: #E2E2E6;
+  --color-gold: #E0A800;
+  --color-konoha: #5B8C3E;
+
+  /* Character Colors — Naruto Shippuden */
+  --color-naruto: #F5751E;
+  --color-naruto-bg: #2A1605;
+  --color-naruto-accent: #FFC107;
+  --color-sasuke: #3B4CCA;
+  --color-sasuke-bg: #0A0A1A;
+  --color-sasuke-accent: #6CC3E0;
+  --color-sakura: #F06292;
+  --color-sakura-bg: #3A0A1E;
+  --color-sakura-accent: #4CAF50;
+  --color-kakashi: #B8C0CC;
+  --color-kakashi-bg: #1A1F2B;
+  --color-kakashi-accent: #5DADE2;
+  --color-itachi: #C0392B;
+  --color-itachi-bg: #1A0505;
+  --color-itachi-accent: #E53935;
+
+  /* Fonts */
+  --font-display: var(--font-bebas-neue), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+  --font-quote: var(--font-noto-serif-jp), serif;
+
+  /* Custom animations */
+  --animate-fade-in: fade-in 0.8s ease-out forwards;
+  --animate-fade-up: fade-up 0.6s ease-out forwards;
+  --animate-pulse-glow: pulse-glow 2s infinite;
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-count-up: count-up 1.5s ease-out forwards;
+  --animate-slide-in-left: slide-in-left 0.4s ease-out forwards;
+  --animate-slide-in-right: slide-in-right 0.4s ease-out forwards;
+  --animate-bounce-subtle: bounce-subtle 2s infinite;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 rgba(238, 77, 45, 0); }
+  50% { box-shadow: 0 0 20px rgba(238, 77, 45, 0.3); }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes bounce-subtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FFFFFF;
+  color: #141414;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* Noise texture overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F0F0F2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C4C4C8;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A0A0A6;
+}
+
+/* Selection */
+::selection {
+  background: rgba(255, 122, 0, 0.3);
+  color: #fff;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,76 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Character {
+  id             String    @id @default(cuid())
+  slug           String    @unique
+  name           String
+  breathing      String
+  rank           String
+  tagline        String
+  quote          String
+  buyerIdentity  String
+  designStory    String    @db.Text
+  colorPrimary   String
+  colorSecondary String
+  colorAccent    String
+  colorBg        String
+  particleEffect String
+  sneaker        Product?  @relation("SneakerChar")
+  sandal         Product?  @relation("SandalChar")
+  reviews        Review[]
+  createdAt      DateTime  @default(now())
+}
+
+model Product {
+  id              String    @id @default(cuid())
+  name            String
+  type            String
+  price           Int
+  originalPrice   Int       @default(799000)
+  stock           Int
+  rating          Float     @default(5.0)
+  reviewCount     Int       @default(0)
+  sold            Int       @default(0)
+  favoriteCount   Int       @default(0)
+  shopeeLink      String
+  imageUrl        String?
+  characterId     String?   @unique(map: "unique_sneaker_char")
+  character       Character? @relation("SneakerChar", fields: [characterId], references: [id])
+  sandalCharId    String?   @unique(map: "unique_sandal_char")
+  sandalCharacter Character? @relation("SandalChar", fields: [sandalCharId], references: [id])
+  createdAt       DateTime  @default(now())
+}
+
+model Bundle {
+  id        String   @id @default(cuid())
+  name      String
+  items     String
+  price     Int
+  savings   Int
+  story     String
+  createdAt DateTime @default(now())
+}
+
+model Review {
+  id          String    @id @default(cuid())
+  text        String
+  reviewer    String
+  rating      Int       @default(5)
+  characterId String
+  character   Character @relation(fields: [characterId], references: [id])
+  createdAt   DateTime  @default(now())
+}
+
+model QuizResult {
+  id          String   @id @default(cuid())
+  result      String
+  sessionId   String?
+  createdAt   DateTime @default(now())
+}
